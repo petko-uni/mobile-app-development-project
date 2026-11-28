@@ -16,6 +16,12 @@
     <string name="history_tagline">Все ваши занятия в одном месте.</string>
     <string name="history_empty_title">Занятий пока нет</string>
     <string name="history_empty_message">Добавленные занятия появятся здесь.</string>
+    <string name="search_sessions">Поиск по занятиям и заметкам</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="all_time">За всё время</string>
+    <string name="this_week_filter">На этой неделе</string>
+    <string name="no_matching_sessions">Занятия не найдены</string>
+    <string name="no_matching_sessions_message">Измените запрос или фильтр по дате.</string>
     <string name="delete_session_title">Удалить занятие?</string>
     <string name="delete_session_message">Занятие «%1$s» будет удалено из истории без возможности восстановления.</string>
     <string name="delete">Удалить</string>

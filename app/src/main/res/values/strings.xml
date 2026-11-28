@@ -16,6 +16,12 @@
     <string name="history_tagline">Your sessions, all in one place.</string>
     <string name="history_empty_title">No sessions yet</string>
     <string name="history_empty_message">Sessions you log will appear here.</string>
+    <string name="search_sessions">Search activity or notes</string>
+    <string name="clear_search">Clear search</string>
+    <string name="all_time">All time</string>
+    <string name="this_week_filter">This week</string>
+    <string name="no_matching_sessions">No matching sessions</string>
+    <string name="no_matching_sessions_message">Try changing your search or date filter.</string>
     <string name="delete_session_title">Delete session?</string>
     <string name="delete_session_message">This will permanently remove %1$s from your history.</string>
     <string name="delete">Delete</string>
