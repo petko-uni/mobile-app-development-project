@@ -21,17 +21,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import dev.petko.md.project.data.HobbySession
 import java.time.LocalDate
 
 @Composable
 internal fun LogSessionScreen(
-    onSave: (String, LocalDate, Int, String) -> Unit,
+    initialSession: HobbySession?,
+    onSave: (HobbySession) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var activity by rememberSaveable { mutableStateOf("") }
-    var dateText by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
-    var durationText by rememberSaveable { mutableStateOf("") }
-    var notes by rememberSaveable { mutableStateOf("") }
+    var activity by rememberSaveable(initialSession?.id) { mutableStateOf(initialSession?.activity.orEmpty()) }
+    var dateText by rememberSaveable(initialSession?.id) {
+        mutableStateOf(initialSession?.date?.toString() ?: LocalDate.now().toString())
+    }
+    var durationText by rememberSaveable(initialSession?.id) {
+        mutableStateOf(initialSession?.durationMinutes?.toString().orEmpty())
+    }
+    var notes by rememberSaveable(initialSession?.id) { mutableStateOf(initialSession?.notes.orEmpty()) }
 
     val date = runCatching { LocalDate.parse(dateText) }.getOrNull()
     val duration = durationText.toIntOrNull()
@@ -79,7 +85,15 @@ internal fun LogSessionScreen(
         Button(
             onClick = {
                 if (date != null && duration != null) {
-                    onSave(activity.trim(), date, duration, notes.trim())
+                    onSave(
+                        HobbySession(
+                            id = initialSession?.id ?: 0,
+                            activity = activity.trim(),
+                            date = date,
+                            durationMinutes = duration,
+                            notes = notes.trim()
+                        )
+                    )
                 }
             },
             enabled = canSave,

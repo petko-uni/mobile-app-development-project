@@ -15,14 +15,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.data.HobbySessionDao
+import kotlinx.coroutines.launch
 
 private enum class HobbyScreen(val label: String) {
     HOME("Home"),
@@ -33,10 +36,13 @@ private enum class HobbyScreen(val label: String) {
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-internal fun HobbyLogApp() {
+internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
     var selectedScreenName by rememberSaveable { mutableStateOf(HobbyScreen.HOME.name) }
-    val sessions = remember { mutableStateListOf<HobbySession>() }
+    var selectedSessionId by remember { mutableStateOf<Int?>(null) }
+    val sessions by sessionDao.observeSessions().collectAsState(initial = emptyList())
+    val coroutineScope = rememberCoroutineScope()
     val selectedScreen = HobbyScreen.valueOf(selectedScreenName)
+    val editingSession = selectedSessionId?.let { id -> sessions.firstOrNull { it.id == id } }
 
     HobbyLogTheme {
         Scaffold(
@@ -46,7 +52,12 @@ internal fun HobbyLogApp() {
                     TopAppBar(
                         title = { Text(selectedScreen.label) },
                         navigationIcon = {
-                            TextButton(onClick = { selectedScreenName = HobbyScreen.HOME.name }) {
+                            TextButton(
+                                onClick = {
+                                    selectedSessionId = null
+                                    selectedScreenName = HobbyScreen.HOME.name
+                                }
+                            ) {
                                 Text("Back")
                             }
                         }
@@ -80,6 +91,13 @@ internal fun HobbyLogApp() {
                 )
                 HobbyScreen.HISTORY -> HistoryScreen(
                     sessions = sessions,
+                    onEditSession = { session ->
+                        selectedSessionId = session.id
+                        selectedScreenName = HobbyScreen.LOG_SESSION.name
+                    },
+                    onDeleteSession = { session ->
+                        coroutineScope.launch { sessionDao.delete(session) }
+                    },
                     modifier = Modifier.padding(innerPadding)
                 )
                 HobbyScreen.INSIGHTS -> InsightsScreen(
@@ -87,17 +105,17 @@ internal fun HobbyLogApp() {
                     modifier = Modifier.padding(innerPadding)
                 )
                 HobbyScreen.LOG_SESSION -> LogSessionScreen(
-                    onSave = { activity, date, duration, notes ->
-                        sessions.add(
-                            HobbySession(
-                                id = (sessions.maxOfOrNull(HobbySession::id) ?: 0) + 1,
-                                activity = activity,
-                                date = date,
-                                durationMinutes = duration,
-                                notes = notes
-                            )
-                        )
-                        selectedScreenName = HobbyScreen.HOME.name
+                    initialSession = editingSession,
+                    onSave = { session ->
+                        coroutineScope.launch {
+                            if (session.id == 0) {
+                                sessionDao.insert(session)
+                            } else {
+                                sessionDao.update(session)
+                            }
+                            selectedSessionId = null
+                            selectedScreenName = HobbyScreen.HOME.name
+                        }
                     },
                     modifier = Modifier.padding(innerPadding)
                 )
