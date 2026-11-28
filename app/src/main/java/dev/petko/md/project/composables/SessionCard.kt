@@ -16,10 +16,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.petko.md.project.R
 import dev.petko.md.project.data.HobbySession
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 @Composable
 internal fun SessionCard(
@@ -36,7 +40,13 @@ internal fun SessionCard(
         ) {
             Text(session.activity, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(
-                "${session.date.format(DateTimeFormatter.ofPattern("MMM d, yyyy"))} · ${session.durationMinutes} min",
+                stringResource(
+                    R.string.session_date_duration,
+                    session.date.format(
+                        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault())
+                    ),
+                    session.durationMinutes
+                ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (session.notes.isNotBlank()) {
@@ -46,12 +56,12 @@ internal fun SessionCard(
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     onEdit?.let {
                         IconButton(onClick = it) {
-                            Icon(Icons.Filled.Edit, contentDescription = "Edit session")
+                            Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.edit_session_accessibility))
                         }
                     }
                     onDelete?.let {
                         IconButton(onClick = it) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Delete session")
+                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete_session_accessibility))
                         }
                     }
                 }

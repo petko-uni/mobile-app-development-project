@@ -17,7 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.petko.md.project.R
 import dev.petko.md.project.data.HobbySession
 
 @Composable
@@ -36,12 +38,12 @@ internal fun HistoryScreen(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("History", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Your sessions, all in one place.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.history), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.history_tagline), color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (sessions.isEmpty()) {
             EmptyState(
-                title = "No sessions yet",
-                message = "Sessions you log will appear here."
+                title = stringResource(R.string.history_empty_title),
+                message = stringResource(R.string.history_empty_message)
             )
         } else {
             sessions.sortedByDescending(HobbySession::date).forEach { session ->
@@ -57,8 +59,8 @@ internal fun HistoryScreen(
     sessionPendingDelete?.let { session ->
         AlertDialog(
             onDismissRequest = { sessionPendingDelete = null },
-            title = { Text("Delete session?") },
-            text = { Text("This will permanently remove “${session.activity}” from your history.") },
+            title = { Text(stringResource(R.string.delete_session_title)) },
+            text = { Text(stringResource(R.string.delete_session_message, session.activity)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -66,12 +68,12 @@ internal fun HistoryScreen(
                         sessionPendingDelete = null
                     }
                 ) {
-                    Text("Delete")
+                    Text(stringResource(R.string.delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { sessionPendingDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )

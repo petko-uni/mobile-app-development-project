@@ -20,7 +20,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.petko.md.project.R
 import dev.petko.md.project.data.HobbySession
 import java.time.LocalDate
 
@@ -50,27 +52,27 @@ internal fun LogSessionScreen(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("Capture the moment.", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.capture_moment), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         OutlinedTextField(
             value = activity,
             onValueChange = { activity = it },
-            label = { Text("Activity") },
-            placeholder = { Text("e.g. Sketching") },
+            label = { Text(stringResource(R.string.activity)) },
+            placeholder = { Text(stringResource(R.string.activity_example)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = dateText,
             onValueChange = { dateText = it },
-            label = { Text("Date") },
-            supportingText = { Text("Use YYYY-MM-DD") },
+            label = { Text(stringResource(R.string.date)) },
+            supportingText = { Text(stringResource(R.string.date_format_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = durationText,
             onValueChange = { value -> durationText = value.filter(Char::isDigit) },
-            label = { Text("Duration in minutes") },
+            label = { Text(stringResource(R.string.duration_minutes)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
@@ -78,7 +80,7 @@ internal fun LogSessionScreen(
         OutlinedTextField(
             value = notes,
             onValueChange = { notes = it },
-            label = { Text("Notes (optional)") },
+            label = { Text(stringResource(R.string.notes_optional)) },
             minLines = 3,
             modifier = Modifier.fillMaxWidth()
         )
@@ -99,7 +101,7 @@ internal fun LogSessionScreen(
             enabled = canSave,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Save session")
+            Text(stringResource(R.string.save_session))
         }
     }
 }

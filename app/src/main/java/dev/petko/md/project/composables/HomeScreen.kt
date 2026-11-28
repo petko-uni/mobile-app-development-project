@@ -20,10 +20,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.petko.md.project.R
 import dev.petko.md.project.data.HobbySession
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -48,8 +51,8 @@ internal fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Hobby Log", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            Text("Make time for what you love.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.hobby_log), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.home_tagline), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
@@ -59,11 +62,20 @@ internal fun HomeScreen(
                     .padding(20.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                SummaryValue("This week", thisWeek.size.toString(), "sessions", Color.White)
                 SummaryValue(
-                    "Time",
+                    stringResource(R.string.this_week),
+                    thisWeek.size.toString(),
+                    pluralStringResource(R.plurals.session_count, thisWeek.size, thisWeek.size),
+                    Color.White
+                )
+                SummaryValue(
+                    stringResource(R.string.time),
                     thisWeek.sumOf(HobbySession::durationMinutes).toString(),
-                    "minutes",
+                    pluralStringResource(
+                        R.plurals.minute_count,
+                        thisWeek.sumOf(HobbySession::durationMinutes),
+                        thisWeek.sumOf(HobbySession::durationMinutes)
+                    ),
                     Color.White
                 )
             }
@@ -72,15 +84,15 @@ internal fun HomeScreen(
         Button(onClick = onLogSession, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Log a session")
+            Text(stringResource(R.string.log_session_action))
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Recent sessions", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.recent_sessions), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             if (recentSessions.isEmpty()) {
                 EmptyState(
-                    title = "Your hobby starts here",
-                    message = "Log your first session to see your progress take shape."
+                    title = stringResource(R.string.home_empty_title),
+                    message = stringResource(R.string.home_empty_message)
                 )
             } else {
                 recentSessions.forEach { SessionCard(it) }

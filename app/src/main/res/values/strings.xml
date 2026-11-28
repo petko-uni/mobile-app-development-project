@@ -1,3 +1,47 @@
 <resources>
     <string name="app_name">C24402114 Project</string>
+    <string name="home">Home</string>
+    <string name="history">History</string>
+    <string name="insights">Insights</string>
+    <string name="log_session">Log a session</string>
+    <string name="back">Back</string>
+    <string name="hobby_log">Hobby Log</string>
+    <string name="home_tagline">Make time for what you love.</string>
+    <string name="this_week">This week</string>
+    <string name="time">Time</string>
+    <string name="log_session_action">Log a session</string>
+    <string name="recent_sessions">Recent sessions</string>
+    <string name="home_empty_title">Your hobby starts here</string>
+    <string name="home_empty_message">Log your first session to see your progress take shape.</string>
+    <string name="history_tagline">Your sessions, all in one place.</string>
+    <string name="history_empty_title">No sessions yet</string>
+    <string name="history_empty_message">Sessions you log will appear here.</string>
+    <string name="delete_session_title">Delete session?</string>
+    <string name="delete_session_message">This will permanently remove %1$s from your history.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="insights_tagline">Small steps add up.</string>
+    <string name="sessions_logged">Sessions logged</string>
+    <string name="total">total</string>
+    <string name="time_invested">Time invested</string>
+    <string name="insights_empty_message">Your progress summary will grow as you log sessions.</string>
+    <string name="capture_moment">Capture the moment.</string>
+    <string name="activity">Activity</string>
+    <string name="activity_example">e.g. Sketching</string>
+    <string name="date">Date</string>
+    <string name="date_format_hint">Use YYYY-MM-DD</string>
+    <string name="duration_minutes">Duration in minutes</string>
+    <string name="notes_optional">Notes (optional)</string>
+    <string name="save_session">Save session</string>
+    <string name="edit_session_accessibility">Edit session</string>
+    <string name="delete_session_accessibility">Delete session</string>
+    <string name="session_date_duration">%1$s · %2$d min</string>
+    <plurals name="session_count">
+        <item quantity="one">%d session</item>
+        <item quantity="other">%d sessions</item>
+    </plurals>
+    <plurals name="minute_count">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
 </resources>

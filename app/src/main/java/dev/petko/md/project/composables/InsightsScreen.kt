@@ -12,8 +12,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.petko.md.project.R
 import dev.petko.md.project.data.HobbySession
 
 @Composable
@@ -26,24 +29,29 @@ internal fun InsightsScreen(sessions: List<HobbySession>, modifier: Modifier = M
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("Insights", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Small steps add up.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.insights), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.insights_tagline), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(
                 modifier = Modifier.padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                SummaryValue("Sessions logged", sessions.size.toString(), "total", MaterialTheme.colorScheme.onSurface)
                 SummaryValue(
-                    "Time invested",
+                    stringResource(R.string.sessions_logged),
+                    sessions.size.toString(),
+                    stringResource(R.string.total),
+                    MaterialTheme.colorScheme.onSurface
+                )
+                SummaryValue(
+                    stringResource(R.string.time_invested),
                     totalMinutes.toString(),
-                    "minutes",
+                    pluralStringResource(R.plurals.minute_count, totalMinutes, totalMinutes),
                     MaterialTheme.colorScheme.onSurface
                 )
             }
         }
         if (sessions.isEmpty()) {
-            Text("Your progress summary will grow as you log sessions.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.insights_empty_message), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

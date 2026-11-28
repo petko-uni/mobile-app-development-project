@@ -23,15 +23,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import dev.petko.md.project.R
 import dev.petko.md.project.data.HobbySession
 import dev.petko.md.project.data.HobbySessionDao
 import kotlinx.coroutines.launch
 
-private enum class HobbyScreen(val label: String) {
-    HOME("Home"),
-    HISTORY("History"),
-    INSIGHTS("Insights"),
-    LOG_SESSION("Log a session")
+private enum class HobbyScreen(val labelRes: Int) {
+    HOME(R.string.home),
+    HISTORY(R.string.history),
+    INSIGHTS(R.string.insights),
+    LOG_SESSION(R.string.log_session)
 }
 
 @Composable
@@ -50,7 +52,7 @@ internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
             topBar = {
                 if (selectedScreen == HobbyScreen.LOG_SESSION) {
                     TopAppBar(
-                        title = { Text(selectedScreen.label) },
+                        title = { Text(stringResource(selectedScreen.labelRes)) },
                         navigationIcon = {
                             TextButton(
                                 onClick = {
@@ -58,7 +60,7 @@ internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
                                     selectedScreenName = HobbyScreen.HOME.name
                                 }
                             ) {
-                                Text("Back")
+                                Text(stringResource(R.string.back))
                             }
                         }
                     )
@@ -76,7 +78,7 @@ internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
                                 selected = selectedScreen == screen,
                                 onClick = { selectedScreenName = screen.name },
                                 icon = { Icon(icon, contentDescription = null) },
-                                label = { Text(screen.label) }
+                                label = { Text(stringResource(screen.labelRes)) }
                             )
                         }
                     }
