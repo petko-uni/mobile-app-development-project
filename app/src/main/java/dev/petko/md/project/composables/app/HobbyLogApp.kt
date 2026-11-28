@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables
+package dev.petko.md.project.composables.app
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -25,6 +25,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.petko.md.project.R
+import dev.petko.md.project.composables.history.HistoryScreen
+import dev.petko.md.project.composables.home.HomeScreen
+import dev.petko.md.project.composables.insights.InsightsScreen
+import dev.petko.md.project.composables.session.LogSessionScreen
+import dev.petko.md.project.composables.theme.HobbyLogTheme
 import dev.petko.md.project.data.HobbySession
 import dev.petko.md.project.data.HobbySessionDao
 import kotlinx.coroutines.launch

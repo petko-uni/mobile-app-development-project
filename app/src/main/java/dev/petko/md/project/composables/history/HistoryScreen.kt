@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables
+package dev.petko.md.project.composables.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,6 +20,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
+import dev.petko.md.project.composables.components.EmptyState
+import dev.petko.md.project.composables.components.SessionCard
 import dev.petko.md.project.data.HobbySession
 
 @Composable

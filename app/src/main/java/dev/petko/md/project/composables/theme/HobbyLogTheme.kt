@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables
+package dev.petko.md.project.composables.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
