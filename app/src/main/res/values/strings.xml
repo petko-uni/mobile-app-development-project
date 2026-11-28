@@ -36,6 +36,13 @@
     <string name="edit_session_accessibility">Edit session</string>
     <string name="delete_session_accessibility">Delete session</string>
     <string name="session_date_duration">%1$s · %2$d min</string>
+    <string name="inspiration_title">A little inspiration</string>
+    <string name="inspiration_hint">Shake your phone or tap below for a quote.</string>
+    <string name="get_inspiration">Get inspiration</string>
+    <string name="loading_inspiration">Finding a quote…</string>
+    <string name="inspiration_error">Could not load a quote. Check your connection and try again.</string>
+    <string name="sensor_unavailable">Shake detection is unavailable on this device. You can still use the button.</string>
+    <string name="quote_attribution">— %1$s</string>
     <plurals name="session_count">
         <item quantity="one">%d session</item>
         <item quantity="other">%d sessions</item>
