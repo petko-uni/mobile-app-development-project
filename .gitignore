@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+.settings
+.project
+.classpath
+kls_database.db
