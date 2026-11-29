@@ -30,21 +30,21 @@ import dev.petko.md.project.R
 import dev.petko.md.project.ui.components.EmptyState
 import dev.petko.md.project.ui.components.SessionCard
 import dev.petko.md.project.ui.components.SummaryValue
-import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.data.WorkoutSession
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
 
 @Composable
 internal fun HomeScreen(
-    sessions: List<HobbySession>,
+    sessions: List<WorkoutSession>,
     onLogSession: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val today = LocalDate.now()
     val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
     val thisWeek = sessions.filter { it.date >= weekStart && it.date <= today }
-    val recentSessions = sessions.sortedByDescending(HobbySession::date).take(3)
+    val recentSessions = sessions.sortedByDescending(WorkoutSession::date).take(3)
 
     Column(
         modifier = modifier
@@ -73,11 +73,11 @@ internal fun HomeScreen(
                 )
                 SummaryValue(
                     stringResource(R.string.time),
-                    thisWeek.sumOf(HobbySession::durationMinutes).toString(),
+                    thisWeek.sumOf(WorkoutSession::durationMinutes).toString(),
                     pluralStringResource(
                         R.plurals.minute_count,
-                        thisWeek.sumOf(HobbySession::durationMinutes),
-                        thisWeek.sumOf(HobbySession::durationMinutes)
+                        thisWeek.sumOf(WorkoutSession::durationMinutes),
+                        thisWeek.sumOf(WorkoutSession::durationMinutes)
                     ),
                     Color.White
                 )

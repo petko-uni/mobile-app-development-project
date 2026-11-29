@@ -29,8 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
-import dev.petko.md.project.data.HobbyQuote
-import dev.petko.md.project.data.HobbyQuoteService
+import dev.petko.md.project.data.ZenQuote
+import dev.petko.md.project.data.ZenQuoteService
 import java.io.IOException
 import kotlin.math.sqrt
 import kotlinx.coroutines.launch
@@ -38,7 +38,7 @@ import org.json.JSONException
 
 @Composable
 internal fun InspirationCard(modifier: Modifier = Modifier) {
-    var quote by remember { mutableStateOf<HobbyQuote?>(null) }
+    var quote by remember { mutableStateOf<ZenQuote?>(null) }
     var loadingQuote by remember { mutableStateOf(false) }
     var quoteLoadFailed by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
@@ -51,7 +51,7 @@ internal fun InspirationCard(modifier: Modifier = Modifier) {
                 loadingQuote = true
                 quoteLoadFailed = false
                 try {
-                    quote = HobbyQuoteService.fetchQuote()
+                    quote = ZenQuoteService.fetchQuote()
                 } catch (_: IOException) {
                     quoteLoadFailed = true
                 } catch (_: JSONException) {

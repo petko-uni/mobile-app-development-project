@@ -28,12 +28,12 @@ import dev.petko.md.project.R
 import dev.petko.md.project.ui.history.HistoryScreen
 import dev.petko.md.project.ui.home.HomeScreen
 import dev.petko.md.project.ui.insights.InsightsScreen
-import dev.petko.md.project.ui.session.LogSessionScreen
+import dev.petko.md.project.ui.session.WorkoutSessionScreen
 import dev.petko.md.project.ui.theme.AppTheme
-import dev.petko.md.project.data.HobbySessionDao
+import dev.petko.md.project.data.WorkoutSessionDao
 import kotlinx.coroutines.launch
 
-private enum class HobbyScreen(val labelRes: Int) {
+private enum class WorkoutScreen(val labelRes: Int) {
     HOME(R.string.home),
     HISTORY(R.string.history),
     INSIGHTS(R.string.insights),
@@ -42,26 +42,26 @@ private enum class HobbyScreen(val labelRes: Int) {
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
-    var selectedScreenName by rememberSaveable { mutableStateOf(HobbyScreen.HOME.name) }
+internal fun WorkoutLogApp(sessionDao: WorkoutSessionDao) {
+    var selectedScreenName by rememberSaveable { mutableStateOf(WorkoutScreen.HOME.name) }
     var selectedSessionId by remember { mutableStateOf<Int?>(null) }
     val sessions by sessionDao.observeSessions().collectAsState(initial = emptyList())
     val coroutineScope = rememberCoroutineScope()
-    val selectedScreen = HobbyScreen.valueOf(selectedScreenName)
+    val selectedScreen = WorkoutScreen.valueOf(selectedScreenName)
     val editingSession = selectedSessionId?.let { id -> sessions.firstOrNull { it.id == id } }
 
     AppTheme(dynamicColor = false, darkTheme = true) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
-                if (selectedScreen == HobbyScreen.LOG_SESSION) {
+                if (selectedScreen == WorkoutScreen.LOG_SESSION) {
                     TopAppBar(
                         title = { Text(stringResource(selectedScreen.labelRes)) },
                         navigationIcon = {
                             TextButton(
                                 onClick = {
                                     selectedSessionId = null
-                                    selectedScreenName = HobbyScreen.HOME.name
+                                    selectedScreenName = WorkoutScreen.HOME.name
                                 }
                             ) {
                                 Text(stringResource(R.string.back))
@@ -71,12 +71,12 @@ internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
                 }
             },
             bottomBar = {
-                if (selectedScreen != HobbyScreen.LOG_SESSION) {
+                if (selectedScreen != WorkoutScreen.LOG_SESSION) {
                     NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                         listOf(
-                            HobbyScreen.HOME to Icons.Filled.Home,
-                            HobbyScreen.HISTORY to Icons.Filled.History,
-                            HobbyScreen.INSIGHTS to Icons.Filled.BarChart
+                            WorkoutScreen.HOME to Icons.Filled.Home,
+                            WorkoutScreen.HISTORY to Icons.Filled.History,
+                            WorkoutScreen.INSIGHTS to Icons.Filled.BarChart
                         ).forEach { (screen, icon) ->
                             NavigationBarItem(
                                 selected = selectedScreen == screen,
@@ -90,27 +90,27 @@ internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
             }
         ) { innerPadding ->
             when (selectedScreen) {
-                HobbyScreen.HOME -> HomeScreen(
+                WorkoutScreen.HOME -> HomeScreen(
                     sessions = sessions,
-                    onLogSession = { selectedScreenName = HobbyScreen.LOG_SESSION.name },
+                    onLogSession = { selectedScreenName = WorkoutScreen.LOG_SESSION.name },
                     modifier = Modifier.padding(innerPadding)
                 )
-                HobbyScreen.HISTORY -> HistoryScreen(
+                WorkoutScreen.HISTORY -> HistoryScreen(
                     sessions = sessions,
                     onEditSession = { session ->
                         selectedSessionId = session.id
-                        selectedScreenName = HobbyScreen.LOG_SESSION.name
+                        selectedScreenName = WorkoutScreen.LOG_SESSION.name
                     },
                     onDeleteSession = { session ->
                         coroutineScope.launch { sessionDao.delete(session) }
                     },
                     modifier = Modifier.padding(innerPadding)
                 )
-                HobbyScreen.INSIGHTS -> InsightsScreen(
+                WorkoutScreen.INSIGHTS -> InsightsScreen(
                     sessions = sessions,
                     modifier = Modifier.padding(innerPadding)
                 )
-                HobbyScreen.LOG_SESSION -> LogSessionScreen(
+                WorkoutScreen.LOG_SESSION -> WorkoutSessionScreen(
                     initialSession = editingSession,
                     onSave = { session ->
                         coroutineScope.launch {
@@ -120,7 +120,7 @@ internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
                                 sessionDao.update(session)
                             }
                             selectedSessionId = null
-                            selectedScreenName = HobbyScreen.HOME.name
+                            selectedScreenName = WorkoutScreen.HOME.name
                         }
                     },
                     modifier = Modifier.padding(innerPadding)

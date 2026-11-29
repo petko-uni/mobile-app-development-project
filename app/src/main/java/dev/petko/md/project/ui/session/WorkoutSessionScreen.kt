@@ -23,16 +23,44 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
-import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.data.WorkoutSession
+import dev.petko.md.project.ui.components.WorkoutDropdown
 import java.time.LocalDate
 
 @Composable
-internal fun LogSessionScreen(
-    initialSession: HobbySession?,
-    onSave: (HobbySession) -> Unit,
+internal fun WorkoutSessionScreen(
+    initialSession: WorkoutSession?,
+    onSave: (WorkoutSession) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var activity by rememberSaveable(initialSession?.id) { mutableStateOf(initialSession?.activity.orEmpty()) }
+    var bodyPart by rememberSaveable(initialSession?.id) {
+        mutableStateOf(initialSession?.bodyPart?.takeUnless { it == WorkoutCatalog.UNSPECIFIED }.orEmpty())
+    }
+    var activity by rememberSaveable(initialSession?.id) {
+        mutableStateOf(
+            initialSession?.activity?.takeIf { key ->
+                WorkoutCatalog.exercisesFor(initialSession.bodyPart).any { it.key == key }
+            }.orEmpty()
+        )
+    }
+    var location by rememberSaveable(initialSession?.id) {
+        mutableStateOf(
+            initialSession?.location?.let { key ->
+                when {
+                    WorkoutCatalog.locations.any { it.key == key } -> key
+                    key == WorkoutCatalog.UNSPECIFIED -> ""
+                    else -> WorkoutCatalog.OTHER_LOCATION
+                }
+            }.orEmpty()
+        )
+    }
+    var customLocation by rememberSaveable(initialSession?.id) {
+        mutableStateOf(
+            initialSession?.location?.takeUnless {
+                it == WorkoutCatalog.UNSPECIFIED || WorkoutCatalog.locations.any { option -> option.key == it }
+            }.orEmpty()
+        )
+    }
     var dateText by rememberSaveable(initialSession?.id) {
         mutableStateOf(initialSession?.date?.toString() ?: LocalDate.now().toString())
     }
@@ -43,7 +71,10 @@ internal fun LogSessionScreen(
 
     val date = runCatching { LocalDate.parse(dateText) }.getOrNull()
     val duration = durationText.toIntOrNull()
-    val canSave = activity.isNotBlank() && date != null && duration != null && duration > 0
+    val locationIsValid = location.isNotBlank() &&
+        (location != WorkoutCatalog.OTHER_LOCATION || customLocation.isNotBlank())
+    val canSave = bodyPart.isNotBlank() && activity.isNotBlank() && locationIsValid &&
+        date != null && duration != null && duration > 0
 
     Column(
         modifier = modifier
@@ -53,13 +84,42 @@ internal fun LogSessionScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(stringResource(R.string.capture_moment), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        OutlinedTextField(
-            value = activity,
-            onValueChange = { activity = it },
-            label = { Text(stringResource(R.string.activity)) },
-            placeholder = { Text(stringResource(R.string.activity_example)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+        WorkoutDropdown(
+            labelRes = R.string.workout_location,
+            placeholderRes = R.string.choose_location,
+            selectedKey = location,
+            options = WorkoutCatalog.locations,
+            onSelected = { selected ->
+                location = selected
+                if (selected != WorkoutCatalog.OTHER_LOCATION) customLocation = ""
+            }
+        )
+        if (location == WorkoutCatalog.OTHER_LOCATION) {
+            OutlinedTextField(
+                value = customLocation,
+                onValueChange = { customLocation = it },
+                label = { Text(stringResource(R.string.custom_location)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        WorkoutDropdown(
+            labelRes = R.string.body_part,
+            placeholderRes = R.string.choose_body_part,
+            selectedKey = bodyPart,
+            options = WorkoutCatalog.bodyParts,
+            onSelected = { selected ->
+                if (selected != bodyPart) activity = ""
+                bodyPart = selected
+            }
+        )
+        WorkoutDropdown(
+            labelRes = R.string.exercise,
+            placeholderRes = R.string.choose_exercise,
+            selectedKey = activity,
+            options = WorkoutCatalog.exercisesFor(bodyPart),
+            onSelected = { activity = it },
+            enabled = bodyPart.isNotBlank()
         )
         OutlinedTextField(
             value = dateText,
@@ -88,12 +148,18 @@ internal fun LogSessionScreen(
             onClick = {
                 if (date != null && duration != null) {
                     onSave(
-                        HobbySession(
+                        WorkoutSession(
                             id = initialSession?.id ?: 0,
-                            activity = activity.trim(),
+                            activity = activity,
                             date = date,
                             durationMinutes = duration,
-                            notes = notes.trim()
+                            notes = notes.trim(),
+                            bodyPart = bodyPart,
+                            location = if (location == WorkoutCatalog.OTHER_LOCATION) {
+                                customLocation.trim()
+                            } else {
+                                location
+                            }
                         )
                     )
                 }

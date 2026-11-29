@@ -8,10 +8,10 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-internal data class HobbyQuote(val text: String, val author: String)
+internal data class ZenQuote(val text: String, val author: String)
 
-internal object HobbyQuoteService {
-    suspend fun fetchQuote(): HobbyQuote = withContext(Dispatchers.IO) {
+internal object ZenQuoteService {
+    suspend fun fetchQuote(): ZenQuote = withContext(Dispatchers.IO) {
         val connection = URL("https://zenquotes.io/api/random").openConnection() as HttpURLConnection
         try {
             connection.requestMethod = "GET"
@@ -35,7 +35,7 @@ internal object HobbyQuoteService {
             if (text.isEmpty() || author.isEmpty()) {
                 throw JSONException("Quote service returned an incomplete quote")
             }
-            HobbyQuote(text, author)
+            ZenQuote(text, author)
         } finally {
             connection.disconnect()
         }

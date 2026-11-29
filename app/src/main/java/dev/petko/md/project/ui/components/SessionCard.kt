@@ -20,14 +20,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
-import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.data.WorkoutSession
+import dev.petko.md.project.ui.session.WorkoutCatalog
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
 @Composable
 internal fun SessionCard(
-    session: HobbySession,
+    session: WorkoutSession,
     onEdit: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null
 ) {
@@ -38,7 +39,11 @@ internal fun SessionCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(session.activity, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                WorkoutCatalog.labelResource(session.activity)?.let { stringResource(it) } ?: session.activity,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
             Text(
                 stringResource(
                     R.string.session_date_duration,
@@ -49,6 +54,22 @@ internal fun SessionCard(
                 ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            WorkoutCatalog.labelResource(session.bodyPart)?.let { labelRes ->
+                Text(
+                    stringResource(R.string.session_body_part, stringResource(labelRes)),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            val locationLabelRes = WorkoutCatalog.labelResource(session.location)
+            if (session.location != WorkoutCatalog.UNSPECIFIED) {
+                Text(
+                    stringResource(
+                        R.string.session_location,
+                        locationLabelRes?.let { stringResource(it) } ?: session.location
+                    ),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             if (session.notes.isNotBlank()) {
                 Text(session.notes, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

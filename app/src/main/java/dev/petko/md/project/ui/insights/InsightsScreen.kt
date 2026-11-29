@@ -18,11 +18,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
 import dev.petko.md.project.ui.components.SummaryValue
-import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.data.WorkoutSession
 
 @Composable
-internal fun InsightsScreen(sessions: List<HobbySession>, modifier: Modifier = Modifier) {
-    val totalMinutes = sessions.sumOf(HobbySession::durationMinutes)
+internal fun InsightsScreen(sessions: List<WorkoutSession>, modifier: Modifier = Modifier) {
+    val totalMinutes = sessions.sumOf(WorkoutSession::durationMinutes)
     Column(
         modifier = modifier
             .fillMaxSize()

@@ -7,24 +7,24 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
 @Database(
-    entities = [HobbySession::class],
+    entities = [WorkoutSession::class],
     version = 1,
     exportSchema = false
 )
-@TypeConverters(HobbySessionConverters::class)
-internal abstract class HobbyLogDatabase : RoomDatabase() {
-    abstract fun hobbySessionDao(): HobbySessionDao
+@TypeConverters(WorkoutSessionConverters::class)
+internal abstract class WorkoutLogDatabase : RoomDatabase() {
+    abstract fun workoutSessionDao(): WorkoutSessionDao
 
     companion object {
         @Volatile
-        private var instance: HobbyLogDatabase? = null
+        private var instance: WorkoutLogDatabase? = null
 
-        fun getInstance(context: Context): HobbyLogDatabase =
+        fun getInstance(context: Context): WorkoutLogDatabase =
             instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
-                    HobbyLogDatabase::class.java,
-                    "hobby-log.db"
+                    WorkoutLogDatabase::class.java,
+                    "workout-log.db"
                 ).build().also { instance = it }
             }
     }

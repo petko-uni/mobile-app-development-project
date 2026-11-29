@@ -26,25 +26,39 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
 import dev.petko.md.project.ui.components.EmptyState
 import dev.petko.md.project.ui.components.SessionCard
-import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.data.WorkoutSession
+import dev.petko.md.project.ui.session.WorkoutCatalog
 import java.time.LocalDate
 
 @Composable
 internal fun HistoryScreen(
-    sessions: List<HobbySession>,
-    onEditSession: (HobbySession) -> Unit,
-    onDeleteSession: (HobbySession) -> Unit,
+    sessions: List<WorkoutSession>,
+    onEditSession: (WorkoutSession) -> Unit,
+    onDeleteSession: (WorkoutSession) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var sessionPendingDelete by remember { mutableStateOf<HobbySession?>(null) }
+    var sessionPendingDelete by remember { mutableStateOf<WorkoutSession?>(null) }
     var searchQuery by remember { mutableStateOf("") }
     var onlyThisWeek by remember { mutableStateOf(false) }
-    val visibleSessions = filterSessions(sessions, searchQuery, onlyThisWeek, LocalDate.now())
+    val context = LocalContext.current
+    val activityLabels = remember(context) {
+        WorkoutCatalog.exercises.associate { option ->
+            option.key to context.getString(option.labelRes)
+        }
+    }
+    val visibleSessions = filterSessions(
+        sessions,
+        searchQuery,
+        onlyThisWeek,
+        LocalDate.now(),
+        activityLabels
+    )
 
     Column(
         modifier = modifier

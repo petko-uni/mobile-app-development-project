@@ -1,6 +1,6 @@
 package dev.petko.md.project.ui.history
 
-import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.data.WorkoutSession
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -8,9 +8,9 @@ import org.junit.Test
 class HistoryFilterTest {
     private val today = LocalDate.of(2026, 11, 28)
     private val sessions = listOf(
-        HobbySession(1, "Sketching", LocalDate.of(2026, 11, 23), 30, "Watercolor study"),
-        HobbySession(2, "Guitar", LocalDate.of(2026, 11, 22), 45, "Practiced chords"),
-        HobbySession(3, "Running", LocalDate.of(2026, 11, 29), 20, "Park route")
+        WorkoutSession(1, "Sketching", LocalDate.of(2026, 11, 23), 30, "Watercolor study"),
+        WorkoutSession(2, "Guitar", LocalDate.of(2026, 11, 22), 45, "Practiced chords"),
+        WorkoutSession(3, "Running", LocalDate.of(2026, 11, 29), 20, "Park route")
     )
 
     @Test
