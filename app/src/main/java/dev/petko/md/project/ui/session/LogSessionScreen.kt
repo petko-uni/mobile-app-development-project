@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables.session
+package dev.petko.md.project.ui.session
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

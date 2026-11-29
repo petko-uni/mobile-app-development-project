@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables.history
+package dev.petko.md.project.ui.history
 
 import dev.petko.md.project.data.HobbySession
 import java.time.DayOfWeek

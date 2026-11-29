@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables.history
+package dev.petko.md.project.ui.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,8 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
-import dev.petko.md.project.composables.components.EmptyState
-import dev.petko.md.project.composables.components.SessionCard
+import dev.petko.md.project.ui.components.EmptyState
+import dev.petko.md.project.ui.components.SessionCard
 import dev.petko.md.project.data.HobbySession
 import java.time.LocalDate
 

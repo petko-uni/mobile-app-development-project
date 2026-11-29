@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
-import dev.petko.md.project.composables.app.HobbyLogApp
+import dev.petko.md.project.ui.app.HobbyLogApp
 import dev.petko.md.project.data.HobbyLogDatabase
 
 class MainActivity : ComponentActivity() {

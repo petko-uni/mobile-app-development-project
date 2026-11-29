@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables.insights
+package dev.petko.md.project.ui.insights
 
 import android.content.Context
 import android.hardware.Sensor

@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables.components
+package dev.petko.md.project.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

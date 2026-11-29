@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables.app
+package dev.petko.md.project.ui.app
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -25,12 +25,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.petko.md.project.R
-import dev.petko.md.project.composables.history.HistoryScreen
-import dev.petko.md.project.composables.home.HomeScreen
-import dev.petko.md.project.composables.insights.InsightsScreen
-import dev.petko.md.project.composables.session.LogSessionScreen
-import dev.petko.md.project.composables.theme.HobbyLogTheme
-import dev.petko.md.project.data.HobbySession
+import dev.petko.md.project.ui.history.HistoryScreen
+import dev.petko.md.project.ui.home.HomeScreen
+import dev.petko.md.project.ui.insights.InsightsScreen
+import dev.petko.md.project.ui.session.LogSessionScreen
+import dev.petko.md.project.ui.theme.AppTheme
 import dev.petko.md.project.data.HobbySessionDao
 import kotlinx.coroutines.launch
 
@@ -51,7 +50,7 @@ internal fun HobbyLogApp(sessionDao: HobbySessionDao) {
     val selectedScreen = HobbyScreen.valueOf(selectedScreenName)
     val editingSession = selectedSessionId?.let { id -> sessions.firstOrNull { it.id == id } }
 
-    HobbyLogTheme {
+    AppTheme(dynamicColor = false, darkTheme = true) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {

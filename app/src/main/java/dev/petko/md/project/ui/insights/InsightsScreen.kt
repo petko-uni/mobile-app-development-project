@@ -1,4 +1,4 @@
-package dev.petko.md.project.composables.insights
+package dev.petko.md.project.ui.insights
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
-import dev.petko.md.project.composables.components.SummaryValue
+import dev.petko.md.project.ui.components.SummaryValue
 import dev.petko.md.project.data.HobbySession
 
 @Composable
