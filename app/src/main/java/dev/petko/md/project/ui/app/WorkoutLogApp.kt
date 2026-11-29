@@ -53,7 +53,7 @@ internal fun WorkoutLogApp(sessionDao: WorkoutSessionDao) {
     val selectedScreen = WorkoutScreen.valueOf(selectedScreenName)
     val editingSession = selectedSessionId?.let { id -> sessions.firstOrNull { it.id == id } }
 
-    AppTheme(dynamicColor = false, darkTheme = true) {
+    AppTheme(dynamicColor = false) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {

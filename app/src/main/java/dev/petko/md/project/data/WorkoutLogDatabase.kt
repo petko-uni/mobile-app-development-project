@@ -53,10 +53,10 @@ internal abstract class WorkoutLogDatabase : RoomDatabase() {
                 val nameIndex = cursor.getColumnIndexOrThrow("name")
                 var found = false
                 while (cursor.moveToNext()) {
-                        if (cursor.getString(nameIndex) == columnName) {
-                            found = true
-                            break
-                        }
+                    if (cursor.getString(nameIndex) == columnName) {
+                        found = true
+                        break
+                    }
                 }
                 found
             }
