@@ -27,6 +27,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 import java.text.NumberFormat
+import androidx.compose.ui.platform.LocalLocale
 
 @Composable
 internal fun SessionCard(
@@ -51,7 +52,8 @@ internal fun SessionCard(
                 stringResource(
                     R.string.session_date_duration,
                     session.date.format(
-                        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault())
+                        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+                            .withLocale(LocalLocale.current.platformLocale)
                     ),
                     session.durationMinutes
                 ),
@@ -83,7 +85,7 @@ internal fun SessionCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 sets.forEach { set ->
-                    val weight = NumberFormat.getNumberInstance(Locale.getDefault()).apply {
+                    val weight = NumberFormat.getNumberInstance(LocalLocale.current.platformLocale).apply {
                         maximumFractionDigits = 1
                     }.format(set.weightKg)
                     Text(

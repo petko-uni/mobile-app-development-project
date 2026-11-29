@@ -22,7 +22,7 @@ import dev.petko.md.project.ui.components.SummaryValue
 import dev.petko.md.project.data.calculateWorkoutStats
 import dev.petko.md.project.data.WorkoutSession
 import java.text.NumberFormat
-import java.util.Locale
+import androidx.compose.ui.platform.LocalLocale
 
 @Composable
 internal fun InsightsScreen(
@@ -32,7 +32,7 @@ internal fun InsightsScreen(
 ) {
     val totalMinutes = sessions.sumOf(WorkoutSession::durationMinutes)
     val stats = calculateWorkoutStats(sets)
-    val numberFormat = NumberFormat.getNumberInstance(Locale.getDefault()).apply {
+    val numberFormat = NumberFormat.getNumberInstance(LocalLocale.current.platformLocale).apply {
         maximumFractionDigits = 1
     }
     Column(

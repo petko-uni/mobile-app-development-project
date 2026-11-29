@@ -32,7 +32,6 @@ import dev.petko.md.project.R
 import dev.petko.md.project.data.ZenQuote
 import dev.petko.md.project.data.ZenQuoteService
 import java.io.IOException
-import kotlin.math.sqrt
 import kotlinx.coroutines.launch
 import org.json.JSONException
 
@@ -65,17 +64,18 @@ internal fun InspirationCard(modifier: Modifier = Modifier) {
     val currentFetchQuote by rememberUpdatedState(fetchQuote)
 
     DisposableEffect(sensorManager, accelerometer) {
-        var lastShakeTime = 0L
+        val shakeDetector = ShakeDetector()
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent?) {
                 if (event == null) return
-                val x = event.values[0] / SensorManager.GRAVITY_EARTH
-                val y = event.values[1] / SensorManager.GRAVITY_EARTH
-                val z = event.values[2] / SensorManager.GRAVITY_EARTH
-                val acceleration = sqrt(x * x + y * y + z * z)
-                val now = SystemClock.elapsedRealtime()
-                if (acceleration > 2.7f && now - lastShakeTime > 1_500) {
-                    lastShakeTime = now
+                if (
+                    shakeDetector.onAcceleration(
+                        event.values[0],
+                        event.values[1],
+                        event.values[2],
+                        SystemClock.elapsedRealtime()
+                    )
+                ) {
                     currentFetchQuote()
                 }
             }

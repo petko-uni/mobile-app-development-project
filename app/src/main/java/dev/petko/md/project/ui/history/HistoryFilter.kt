@@ -17,7 +17,7 @@ internal fun filterSessions(
 
     return sessions
         .asSequence()
-        .filter { !onlyThisWeek || (it.date >= weekStart && it.date <= today) }
+        .filter { !onlyThisWeek || (it.date in weekStart..today) }
         .filter {
             normalizedQuery.isEmpty() ||
                 it.activity.contains(normalizedQuery, ignoreCase = true) ||

@@ -47,7 +47,7 @@ internal fun HomeScreen(
 ) {
     val today = LocalDate.now()
     val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-    val thisWeek = sessions.filter { it.date >= weekStart && it.date <= today }
+    val thisWeek = sessions.filter { it.date in weekStart..today }
     val recentSessions = sessions.sortedByDescending(WorkoutSession::date).take(3)
 
     Column(

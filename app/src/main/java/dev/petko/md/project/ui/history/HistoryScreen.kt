@@ -1,5 +1,6 @@
 package dev.petko.md.project.ui.history
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,6 +38,7 @@ import dev.petko.md.project.data.WorkoutSet
 import dev.petko.md.project.ui.session.WorkoutCatalog
 import java.time.LocalDate
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 internal fun HistoryScreen(
     sessions: List<WorkoutSession>,

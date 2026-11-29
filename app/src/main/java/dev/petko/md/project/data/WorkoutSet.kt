@@ -25,8 +25,3 @@ internal data class WorkoutSet(
     val isPowerSet: Boolean
 )
 
-internal data class WorkoutSetDraft(
-    val reps: Int,
-    val weightKg: Double,
-    val isPowerSet: Boolean
-)
