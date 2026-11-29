@@ -31,6 +31,7 @@ import dev.petko.md.project.ui.components.EmptyState
 import dev.petko.md.project.ui.components.SessionCard
 import dev.petko.md.project.ui.components.SummaryValue
 import dev.petko.md.project.data.WorkoutSession
+import dev.petko.md.project.data.WorkoutSet
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -38,6 +39,7 @@ import java.time.temporal.TemporalAdjusters
 @Composable
 internal fun HomeScreen(
     sessions: List<WorkoutSession>,
+    setsByWorkoutId: Map<Int, List<WorkoutSet>>,
     onLogSession: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -98,7 +100,9 @@ internal fun HomeScreen(
                     message = stringResource(R.string.home_empty_message)
                 )
             } else {
-                recentSessions.forEach { SessionCard(it) }
+                recentSessions.forEach { session ->
+                    SessionCard(session, setsByWorkoutId[session.id].orEmpty())
+                }
             }
         }
     }

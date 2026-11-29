@@ -14,9 +14,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -24,13 +26,33 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
 import dev.petko.md.project.data.WorkoutSession
+import dev.petko.md.project.data.WorkoutSet
+import dev.petko.md.project.data.WorkoutSetDraft
 import dev.petko.md.project.ui.components.WorkoutDropdown
 import java.time.LocalDate
+import androidx.compose.runtime.saveable.listSaver
+
+private val workoutSetFormStateSaver =
+    listSaver<SnapshotStateList<WorkoutSetFormState>, String>(
+        save = { sets ->
+            sets.flatMap { set ->
+                listOf(set.repsText, set.weightText, set.isPowerSet.toString())
+            }
+        },
+        restore = { saved ->
+            mutableStateListOf<WorkoutSetFormState>().apply {
+                saved.chunked(3).forEach { (reps, weight, power) ->
+                    add(WorkoutSetFormState(reps, weight, power.toBoolean()))
+                }
+            }
+        }
+    )
 
 @Composable
 internal fun WorkoutSessionScreen(
     initialSession: WorkoutSession?,
-    onSave: (WorkoutSession) -> Unit,
+    initialSets: List<WorkoutSet>,
+    onSave: (WorkoutSession, List<WorkoutSetDraft>) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var bodyPart by rememberSaveable(initialSession?.id) {
@@ -68,13 +90,40 @@ internal fun WorkoutSessionScreen(
         mutableStateOf(initialSession?.durationMinutes?.toString().orEmpty())
     }
     var notes by rememberSaveable(initialSession?.id) { mutableStateOf(initialSession?.notes.orEmpty()) }
+    val setForms = rememberSaveable(initialSession?.id, initialSets, saver = workoutSetFormStateSaver) {
+        mutableStateListOf<WorkoutSetFormState>().apply {
+            if (initialSets.isEmpty()) {
+                add(WorkoutSetFormState())
+            } else {
+                initialSets.forEach { set ->
+                    add(
+                        WorkoutSetFormState(
+                            repsText = set.reps.toString(),
+                            weightText = set.weightKg.toString().removeSuffix(".0"),
+                            isPowerSet = set.isPowerSet
+                        )
+                    )
+                }
+            }
+        }
+    }
 
     val date = runCatching { LocalDate.parse(dateText) }.getOrNull()
     val duration = durationText.toIntOrNull()
+    val setDrafts = setForms.mapNotNull { set ->
+        val reps = set.repsText.toIntOrNull()
+        val weight = set.weightText.toDoubleOrNull()
+        if (reps != null && reps > 0 && weight != null && weight.isFinite() && weight >= 0.0) {
+            WorkoutSetDraft(reps, weight, set.isPowerSet)
+        } else {
+            null
+        }
+    }
     val locationIsValid = location.isNotBlank() &&
         (location != WorkoutCatalog.OTHER_LOCATION || customLocation.isNotBlank())
     val canSave = bodyPart.isNotBlank() && activity.isNotBlank() && locationIsValid &&
-        date != null && duration != null && duration > 0
+        date != null && duration != null && duration > 0 &&
+        setForms.isNotEmpty() && setDrafts.size == setForms.size
 
     Column(
         modifier = modifier
@@ -144,9 +193,15 @@ internal fun WorkoutSessionScreen(
             minLines = 3,
             modifier = Modifier.fillMaxWidth()
         )
+        WorkoutSetEditor(
+            sets = setForms,
+            onSetChanged = { index, set -> setForms[index] = set },
+            onAddSet = { setForms.add(WorkoutSetFormState()) },
+            onRemoveSet = { index -> if (setForms.size > 1) setForms.removeAt(index) }
+        )
         Button(
             onClick = {
-                if (date != null && duration != null) {
+                if (date != null && duration != null && canSave) {
                     onSave(
                         WorkoutSession(
                             id = initialSession?.id ?: 0,
@@ -160,7 +215,8 @@ internal fun WorkoutSessionScreen(
                             } else {
                                 location
                             }
-                        )
+                        ),
+                        setDrafts
                     )
                 }
             },

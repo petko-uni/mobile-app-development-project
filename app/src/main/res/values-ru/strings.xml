@@ -83,6 +83,23 @@
     <string name="location_other">Другое</string>
     <string name="session_body_part">Группа мышц: %1$s</string>
     <string name="session_location">Место: %1$s</string>
+    <string name="workout_sets">Подходы</string>
+    <string name="set_number">Подход %1$d</string>
+    <string name="reps">Повторения</string>
+    <string name="weight_kg">Вес (кг)</string>
+    <string name="power_set">Силовой подход</string>
+    <string name="add_set">Добавить подход</string>
+    <string name="remove_set">Удалить подход</string>
+    <string name="session_set_summary">%1$d подх. · %2$d повт.</string>
+    <string name="session_set_detail">Подход %1$d: %2$d повт. × %3$s кг</string>
+    <string name="power_set_marker">Силовой подход</string>
+    <string name="total_sets">Выполнено подходов</string>
+    <string name="total_reps">Выполнено повторений</string>
+    <string name="total_volume">Общий вес</string>
+    <string name="power_sets">Силовые подходы</string>
+    <string name="average_reps">Повторений в среднем за подход</string>
+    <string name="reps_per_set">повторений за подход</string>
+    <string name="kilograms">кг</string>
     <string name="date">Дата</string>
     <string name="date_format_hint">Формат: ГГГГ-ММ-ДД</string>
     <string name="duration_minutes">Длительность в минутах</string>
@@ -109,5 +126,17 @@
         <item quantity="few">%d минуты</item>
         <item quantity="many">%d минут</item>
         <item quantity="other">%d минуты</item>
+    </plurals>
+    <plurals name="set_count">
+        <item quantity="one">%d подход</item>
+        <item quantity="few">%d подхода</item>
+        <item quantity="many">%d подходов</item>
+        <item quantity="other">%d подхода</item>
+    </plurals>
+    <plurals name="rep_count">
+        <item quantity="one">%d повторение</item>
+        <item quantity="few">%d повторения</item>
+        <item quantity="many">%d повторений</item>
+        <item quantity="other">%d повторения</item>
     </plurals>
 </resources>

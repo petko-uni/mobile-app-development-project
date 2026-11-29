@@ -31,6 +31,7 @@ import dev.petko.md.project.ui.insights.InsightsScreen
 import dev.petko.md.project.ui.session.WorkoutSessionScreen
 import dev.petko.md.project.ui.theme.AppTheme
 import dev.petko.md.project.data.WorkoutSessionDao
+import dev.petko.md.project.data.WorkoutSet
 import kotlinx.coroutines.launch
 
 private enum class WorkoutScreen(val labelRes: Int) {
@@ -46,6 +47,8 @@ internal fun WorkoutLogApp(sessionDao: WorkoutSessionDao) {
     var selectedScreenName by rememberSaveable { mutableStateOf(WorkoutScreen.HOME.name) }
     var selectedSessionId by remember { mutableStateOf<Int?>(null) }
     val sessions by sessionDao.observeSessions().collectAsState(initial = emptyList())
+    val sets by sessionDao.observeSets().collectAsState(initial = emptyList())
+    val setsByWorkoutId = remember(sets) { sets.groupBy(WorkoutSet::workoutId) }
     val coroutineScope = rememberCoroutineScope()
     val selectedScreen = WorkoutScreen.valueOf(selectedScreenName)
     val editingSession = selectedSessionId?.let { id -> sessions.firstOrNull { it.id == id } }
@@ -92,11 +95,13 @@ internal fun WorkoutLogApp(sessionDao: WorkoutSessionDao) {
             when (selectedScreen) {
                 WorkoutScreen.HOME -> HomeScreen(
                     sessions = sessions,
+                    setsByWorkoutId = setsByWorkoutId,
                     onLogSession = { selectedScreenName = WorkoutScreen.LOG_SESSION.name },
                     modifier = Modifier.padding(innerPadding)
                 )
                 WorkoutScreen.HISTORY -> HistoryScreen(
                     sessions = sessions,
+                    setsByWorkoutId = setsByWorkoutId,
                     onEditSession = { session ->
                         selectedSessionId = session.id
                         selectedScreenName = WorkoutScreen.LOG_SESSION.name
@@ -108,17 +113,15 @@ internal fun WorkoutLogApp(sessionDao: WorkoutSessionDao) {
                 )
                 WorkoutScreen.INSIGHTS -> InsightsScreen(
                     sessions = sessions,
+                    sets = sets,
                     modifier = Modifier.padding(innerPadding)
                 )
                 WorkoutScreen.LOG_SESSION -> WorkoutSessionScreen(
                     initialSession = editingSession,
-                    onSave = { session ->
+                    initialSets = editingSession?.let { setsByWorkoutId[it.id] }.orEmpty(),
+                    onSave = { session, workoutSets ->
                         coroutineScope.launch {
-                            if (session.id == 0) {
-                                sessionDao.insert(session)
-                            } else {
-                                sessionDao.update(session)
-                            }
+                            sessionDao.saveWithSets(session, workoutSets)
                             selectedSessionId = null
                             selectedScreenName = WorkoutScreen.HOME.name
                         }

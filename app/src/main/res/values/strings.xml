@@ -83,6 +83,23 @@
     <string name="location_other">Other</string>
     <string name="session_body_part">Body part: %1$s</string>
     <string name="session_location">Location: %1$s</string>
+    <string name="workout_sets">Workout sets</string>
+    <string name="set_number">Set %1$d</string>
+    <string name="reps">Reps</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="power_set">Power set</string>
+    <string name="add_set">Add set</string>
+    <string name="remove_set">Remove set</string>
+    <string name="session_set_summary">%1$d sets · %2$d reps</string>
+    <string name="session_set_detail">Set %1$d: %2$d reps × %3$s kg</string>
+    <string name="power_set_marker">Power set</string>
+    <string name="total_sets">Sets performed</string>
+    <string name="total_reps">Reps completed</string>
+    <string name="total_volume">Weight volume</string>
+    <string name="power_sets">Power sets</string>
+    <string name="average_reps">Average reps per set</string>
+    <string name="reps_per_set">reps per set</string>
+    <string name="kilograms">kg</string>
     <string name="date">Date</string>
     <string name="date_format_hint">Use YYYY-MM-DD</string>
     <string name="duration_minutes">Duration in minutes</string>
@@ -105,5 +122,13 @@
     <plurals name="minute_count">
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="set_count">
+        <item quantity="one">%d set</item>
+        <item quantity="other">%d sets</item>
+    </plurals>
+    <plurals name="rep_count">
+        <item quantity="one">%d rep</item>
+        <item quantity="other">%d reps</item>
     </plurals>
 </resources>

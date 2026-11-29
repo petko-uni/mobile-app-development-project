@@ -17,12 +17,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
+import dev.petko.md.project.data.WorkoutSet
 import dev.petko.md.project.ui.components.SummaryValue
+import dev.petko.md.project.data.calculateWorkoutStats
 import dev.petko.md.project.data.WorkoutSession
+import java.text.NumberFormat
+import java.util.Locale
 
 @Composable
-internal fun InsightsScreen(sessions: List<WorkoutSession>, modifier: Modifier = Modifier) {
+internal fun InsightsScreen(
+    sessions: List<WorkoutSession>,
+    sets: List<WorkoutSet>,
+    modifier: Modifier = Modifier
+) {
     val totalMinutes = sessions.sumOf(WorkoutSession::durationMinutes)
+    val stats = calculateWorkoutStats(sets)
+    val numberFormat = NumberFormat.getNumberInstance(Locale.getDefault()).apply {
+        maximumFractionDigits = 1
+    }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -47,6 +59,36 @@ internal fun InsightsScreen(sessions: List<WorkoutSession>, modifier: Modifier =
                     stringResource(R.string.time_invested),
                     totalMinutes.toString(),
                     pluralStringResource(R.plurals.minute_count, totalMinutes, totalMinutes),
+                    MaterialTheme.colorScheme.onSurface
+                )
+                SummaryValue(
+                    stringResource(R.string.total_sets),
+                    stats.setCount.toString(),
+                    pluralStringResource(R.plurals.set_count, stats.setCount, stats.setCount),
+                    MaterialTheme.colorScheme.onSurface
+                )
+                SummaryValue(
+                    stringResource(R.string.total_reps),
+                    stats.repCount.toString(),
+                    pluralStringResource(R.plurals.rep_count, stats.repCount, stats.repCount),
+                    MaterialTheme.colorScheme.onSurface
+                )
+                SummaryValue(
+                    stringResource(R.string.total_volume),
+                    numberFormat.format(stats.totalVolumeKg),
+                    stringResource(R.string.kilograms),
+                    MaterialTheme.colorScheme.onSurface
+                )
+                SummaryValue(
+                    stringResource(R.string.power_sets),
+                    stats.powerSetCount.toString(),
+                    pluralStringResource(R.plurals.set_count, stats.powerSetCount, stats.powerSetCount),
+                    MaterialTheme.colorScheme.onSurface
+                )
+                SummaryValue(
+                    stringResource(R.string.average_reps),
+                    numberFormat.format(stats.averageRepsPerSet),
+                    stringResource(R.string.reps_per_set),
                     MaterialTheme.colorScheme.onSurface
                 )
             }

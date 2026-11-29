@@ -33,12 +33,14 @@ import dev.petko.md.project.R
 import dev.petko.md.project.ui.components.EmptyState
 import dev.petko.md.project.ui.components.SessionCard
 import dev.petko.md.project.data.WorkoutSession
+import dev.petko.md.project.data.WorkoutSet
 import dev.petko.md.project.ui.session.WorkoutCatalog
 import java.time.LocalDate
 
 @Composable
 internal fun HistoryScreen(
     sessions: List<WorkoutSession>,
+    setsByWorkoutId: Map<Int, List<WorkoutSet>>,
     onEditSession: (WorkoutSession) -> Unit,
     onDeleteSession: (WorkoutSession) -> Unit,
     modifier: Modifier = Modifier
@@ -114,6 +116,7 @@ internal fun HistoryScreen(
                 visibleSessions.forEach { session ->
                     SessionCard(
                         session = session,
+                        sets = setsByWorkoutId[session.id].orEmpty(),
                         onEdit = { onEditSession(session) },
                         onDelete = { sessionPendingDelete = session }
                     )

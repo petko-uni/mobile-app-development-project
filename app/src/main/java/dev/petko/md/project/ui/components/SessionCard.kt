@@ -21,14 +21,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.petko.md.project.R
 import dev.petko.md.project.data.WorkoutSession
+import dev.petko.md.project.data.WorkoutSet
 import dev.petko.md.project.ui.session.WorkoutCatalog
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import java.text.NumberFormat
 
 @Composable
 internal fun SessionCard(
     session: WorkoutSession,
+    sets: List<WorkoutSet> = emptyList(),
     onEdit: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null
 ) {
@@ -72,6 +75,24 @@ internal fun SessionCard(
             }
             if (session.notes.isNotBlank()) {
                 Text(session.notes, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (sets.isNotEmpty()) {
+                val reps = sets.sumOf(WorkoutSet::reps)
+                Text(
+                    stringResource(R.string.session_set_summary, sets.size, reps),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                sets.forEach { set ->
+                    val weight = NumberFormat.getNumberInstance(Locale.getDefault()).apply {
+                        maximumFractionDigits = 1
+                    }.format(set.weightKg)
+                    Text(
+                        stringResource(R.string.session_set_detail, set.setNumber, set.reps, weight) +
+                            if (set.isPowerSet) " · ${stringResource(R.string.power_set_marker)}" else "",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
             }
             if (onEdit != null || onDelete != null) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
